@@ -26,7 +26,7 @@
     // * `never` — Do nothing when the command finishes (default)
     // * `always` — always hide the terminal tab, hide the pane also if it was the last tab in it
     // * `on_success` — hide the terminal tab on task success only, otherwise behaves similar to `always`
-    "hide": "on_success",
+    "hide": "never",
     // Which shell to use when running a task inside the terminal.
     // May take 3 values:
     // 1. (default) Use the system's default terminal configuration in /etc/passwd
