@@ -17,9 +17,7 @@ func TestSelectonSort(t *testing.T) {
         got := selectionSort(sut)
 
         // ASERT
-        if !slices.Equal(got, want) {
-            t.Errorf("Got: %v, but want %v", got, want)
-        }
+        assertCorrectMessage(t, got, want)
     })
 
     t.Run("special array", func(t *testing.T) {
@@ -33,9 +31,7 @@ func TestSelectonSort(t *testing.T) {
         got := selectionSort(sut)
 
         // ASERT
-        if !slices.Equal(got, want) {
-            t.Errorf("Got: %v, but want %v", got, want)
-        }
+        assertCorrectMessage(t, got, want)
     })
 
     t.Run("revert array", func(t *testing.T) {
@@ -49,9 +45,7 @@ func TestSelectonSort(t *testing.T) {
         got := selectionSort(sut)
 
         // ASERT
-        if !slices.Equal(got, want) {
-            t.Errorf("Got: %v, but want %v", got, want)
-        }
+        assertCorrectMessage(t, got, want)
     })
 
     t.Run("already sorted array", func(t *testing.T) {
@@ -65,9 +59,7 @@ func TestSelectonSort(t *testing.T) {
         got := selectionSort(sut)
 
         // ASERT
-        if !slices.Equal(got, want) {
-            t.Errorf("Got: %v, but want %v", got, want)
-        }
+        assertCorrectMessage(t, got, want)
     })
 
     t.Run("checking array with one element", func(t *testing.T) {
@@ -81,9 +73,7 @@ func TestSelectonSort(t *testing.T) {
         got := selectionSort(sut)
 
         // ASERT
-        if !slices.Equal(got, want) {
-            t.Errorf("Got: %v, but want %v", got, want)
-        }
+        assertCorrectMessage(t, got, want)
     })
 
     t.Run("checking empty array", func(t *testing.T) {
@@ -97,9 +87,7 @@ func TestSelectonSort(t *testing.T) {
         got := selectionSort(sut)
 
         // ASERT
-        if !slices.Equal(got, want) {
-            t.Errorf("Got: %v, but want %v", got, want)
-        }
+        assertCorrectMessage(t, got, want)
     })
 
     t.Run("checking array with negative elements", func(t *testing.T) {
@@ -113,9 +101,7 @@ func TestSelectonSort(t *testing.T) {
         got := selectionSort(sut)
 
         // ASERT
-        if !slices.Equal(got, want) {
-            t.Errorf("Got: %v, but want %v", got, want)
-        }
+        assertCorrectMessage(t, got, want)
     })
 
     t.Run("checking array with negative elements", func(t *testing.T) {
@@ -129,9 +115,7 @@ func TestSelectonSort(t *testing.T) {
         got := selectionSort(sut)
 
         // ASERT
-        if !slices.Equal(got, want) {
-            t.Errorf("Got: %v, but want %v", got, want)
-        }
+        assertCorrectMessage(t, got, want)
     })
 
     t.Run("same elements in array", func(t *testing.T) {
@@ -145,8 +129,15 @@ func TestSelectonSort(t *testing.T) {
         got := selectionSort(sut)
 
         // ASERT
-        if !slices.Equal(got, want) {
-            t.Errorf("Got: %v, but want %v", got, want)
-        }
+        assertCorrectMessage(t, got, want)
     })
+}
+
+func assertCorrectMessage(t testing.TB, got []int, want []int) {
+    //this is needed to tell the test suite that this method is a helper.
+    // when it fails, the line number reported will be in our function call rather than inside our test helper
+    t.Helper()
+	if !slices.Equal(got, want) {
+		t.Errorf("Got: %v, but want %v", got, want)
+	}
 }
