@@ -1,6 +1,6 @@
-package main
+package algorithms
 
-func selectionSort(arr []int) []int {
+func SelectionSort(arr []int) []int {
     n := len(arr)
     for i :=0; i < n - 1; i++ {
         minIndx := i

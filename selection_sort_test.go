@@ -1,6 +1,7 @@
-package main
+package algorithms
 
 import (
+	"fmt"
 	"slices"
 	"testing"
 )
@@ -14,7 +15,7 @@ func TestSelectonSort(t *testing.T) {
         copy(sut, arr)
 
         // ACT
-        got := selectionSort(sut)
+        got := SelectionSort(sut)
 
         // ASERT
         assertCorrectMessage(t, got, want)
@@ -28,7 +29,7 @@ func TestSelectonSort(t *testing.T) {
         copy(sut, arr)
 
         // ACT
-        got := selectionSort(sut)
+        got := SelectionSort(sut)
 
         // ASERT
         assertCorrectMessage(t, got, want)
@@ -42,7 +43,7 @@ func TestSelectonSort(t *testing.T) {
         copy(sut, arr)
 
         // ACT
-        got := selectionSort(sut)
+        got := SelectionSort(sut)
 
         // ASERT
         assertCorrectMessage(t, got, want)
@@ -56,7 +57,7 @@ func TestSelectonSort(t *testing.T) {
         copy(sut, arr)
 
         // ACT
-        got := selectionSort(sut)
+        got := SelectionSort(sut)
 
         // ASERT
         assertCorrectMessage(t, got, want)
@@ -70,7 +71,7 @@ func TestSelectonSort(t *testing.T) {
         copy(sut, arr)
 
         // ACT
-        got := selectionSort(sut)
+        got := SelectionSort(sut)
 
         // ASERT
         assertCorrectMessage(t, got, want)
@@ -84,7 +85,7 @@ func TestSelectonSort(t *testing.T) {
         copy(sut, arr)
 
         // ACT
-        got := selectionSort(sut)
+        got := SelectionSort(sut)
 
         // ASERT
         assertCorrectMessage(t, got, want)
@@ -98,7 +99,7 @@ func TestSelectonSort(t *testing.T) {
         copy(sut, arr)
 
         // ACT
-        got := selectionSort(sut)
+        got := SelectionSort(sut)
 
         // ASERT
         assertCorrectMessage(t, got, want)
@@ -112,7 +113,7 @@ func TestSelectonSort(t *testing.T) {
         copy(sut, arr)
 
         // ACT
-        got := selectionSort(sut)
+        got := SelectionSort(sut)
 
         // ASERT
         assertCorrectMessage(t, got, want)
@@ -126,7 +127,7 @@ func TestSelectonSort(t *testing.T) {
         copy(sut, arr)
 
         // ACT
-        got := selectionSort(sut)
+        got := SelectionSort(sut)
 
         // ASERT
         assertCorrectMessage(t, got, want)
@@ -140,4 +141,13 @@ func assertCorrectMessage(t testing.TB, got []int, want []int) {
 	if !slices.Equal(got, want) {
 		t.Errorf("Got: %v, but want %v", got, want)
 	}
+}
+
+func ExampleSelectionSort() {
+    arr := []int {7, 8, 1, 5, 3}
+    copyArr := make([]int, len(arr))
+    copy(copyArr, arr)
+    sortedArr := SelectionSort(copyArr)
+    fmt.Println(sortedArr)
+    // Output: [1 3 5 7 8]
 }
